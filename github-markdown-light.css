@@ -601,7 +601,7 @@ body,
 /* Tables: separate borders so the rounded outline is visible. */
 .markdown-body table {
   display: table;
-  table-layout: fixed;
+  table-layout: auto;
   width: 100%;
   max-width: 100%;
   margin: 24px 0;
@@ -615,7 +615,7 @@ body,
 .markdown-body table td,
 .markdown-body table th {
   padding: 10px 14px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   border: 0;
   border-right: 1px solid var(--md-border-muted);
   border-bottom: 1px solid var(--md-border-muted);
@@ -624,6 +624,7 @@ body,
   color: var(--md-fg-heading);
   background-color: var(--md-surface);
   font-weight: 700;
+  text-align: left;
   border-bottom-color: var(--md-border);
 }
 .markdown-body table td {

@@ -112,6 +112,24 @@ The minified stylesheet can also be loaded from the jsDelivr CDN, allowing VS Co
 }
 ```
 
+#### CDN caching and updates
+
+The `@main` URL points to a mutable branch. jsDelivr and the VS Code preview may continue displaying a cached stylesheet for a period after a commit. For predictable behavior, prefer a commit-pinned URL:
+
+```json
+{
+  "markdown.styles": [
+    "https://cdn.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@<commit-hash>/github-markdown-light.min.css"
+  ]
+}
+```
+
+Replace `<commit-hash>` with the full hash of the commit that contains the desired stylesheet. Because a commit hash is immutable, it cannot silently change later. For a branch URL, jsDelivr can be asked to refresh a specific file through the purge endpoint:
+
+```text
+https://purge.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@main/github-markdown-light.min.css
+```
+
 If `markdown.styles` already exists in the User Settings file, preserve the existing array entries and append the CDN URL instead of replacing them:
 
 ```json

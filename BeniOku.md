@@ -101,6 +101,24 @@ Minify edilmiş stil dosyası, yerel bir kopya tutmadan jsDelivr CDN üzerinden 
 }
 ```
 
+#### CDN önbelleği ve güncellemeler
+
+`@main` adresi değişebilen bir dalı gösterir. Bir commit sonrası jsDelivr veya VS Code önizlemesi bir süre önceki stil dosyasını önbellekten gösterebilir. Daha öngörülebilir davranış için commit hash'ine bağlı URL kullanılması önerilir:
+
+```json
+{
+  "markdown.styles": [
+    "https://cdn.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@<commit-hash>/github-markdown-light.min.css"
+  ]
+}
+```
+
+`<commit-hash>` yerine istenen stil dosyasını içeren commit'in tam hash'ini yazın. Commit hash'leri değişmez olduğu için bu URL daha sonra beklenmedik biçimde değişmez. Dal adresi kullanırken jsDelivr'ın belirli dosyayı yenilemesini isteyebilirsiniz:
+
+```text
+https://purge.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@main/github-markdown-light.min.css
+```
+
 `markdown.styles` ayarı zaten varsa mevcut dizi öğelerini koruyup CDN adresini ekleyin:
 
 ```json

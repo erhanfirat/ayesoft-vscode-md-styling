@@ -2,6 +2,8 @@
 
 **Doküman dili:** [English / İngilizce](README.md)
 
+**Canlı önizleme:** [https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html](https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html)
+
 ## İçindekiler
 
 - [Amaç](#amaç)
@@ -12,7 +14,7 @@
   - [Tüm VS Code Çalışma Alanları İçin Kurulum](#tüm-vs-code-çalışma-alanları-i̇çin-kurulum)
   - [jsDelivr CDN Üzerinden Yükleme](#jsdelivr-cdn-üzerinden-yükleme)
 - [Geliştirme](#geliştirme)
-- [HTML Önizleme Sayfası](preview.html)
+- [Canlı Önizleme](https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html)
 
 ## Amaç
 

@@ -2,6 +2,8 @@
 
 **Language:** [Turkish / Türkçe](BeniOku.md)
 
+**Live preview:** [https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html](https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html)
+
 ## Table of Contents
 
 - [Purpose](#purpose)
@@ -12,7 +14,7 @@
   - [Install for All VS Code Workspaces](#install-for-all-vs-code-workspaces)
   - [Load from the jsDelivr CDN](#load-from-the-jsdelivr-cdn)
 - [Development](#development)
-- [Preview HTML](preview.html)
+- [Live Preview](https://erhanfirat.github.io/ayesoft-vscode-md-styling/preview.html)
 
 ## Purpose
 

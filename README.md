@@ -38,6 +38,70 @@ The minified distribution stylesheet. This is the compact form of `github-markdo
 
 The source file and the minified file should remain equivalent in behavior. The minified file is automatically generated and should not be edited directly.
 
+## Styled Element Examples
+
+The following examples demonstrate the visual treatment of the Markdown elements supported by this stylesheet.
+
+### Headings
+
+# Heading One
+## Heading Two
+### Heading Three
+
+### Paragraph and Emphasis
+
+This paragraph demonstrates regular body text, **strong emphasis**, *italic emphasis*, and an [inline link](https://code.visualstudio.com).
+
+### Ordered and Unordered Lists
+
+- Modern, readable list spacing
+- Clear visual separation
+- Consistent nested-list behavior
+
+1. Create or open a Markdown document.
+2. Open the VS Code Markdown preview.
+3. Apply the stylesheet through `markdown.styles`.
+
+### Task List
+
+- [x] Use a light Markdown background
+- [x] Use a readable text color
+- [ ] Add a custom stylesheet extension
+
+### Blockquote
+
+> A calm, restrained blockquote with sufficient contrast and clear visual hierarchy.
+
+### Code
+
+Inline code can be written as `markdown.styles`, while longer examples use a fenced block:
+
+```json
+{
+  "markdown.styles": [
+    "https://cdn.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@main/github-markdown-light.min.css"
+  ]
+}
+```
+
+### Table
+
+| Element | Appearance | Purpose |
+|---|---|---|
+| Headings | Navy text | Establish hierarchy |
+| Links | Modern blue | Identify interactive text |
+| Code | Soft neutral surface | Distinguish technical content |
+| Tables | Alternating rows | Improve horizontal scanning |
+
+### Markdown Alert
+
+> [!NOTE]
+> This stylesheet is designed to keep the complete Markdown preview surface light when VS Code uses a dark editor theme.
+
+### Horizontal Rule
+
+---
+
 ## VS Code Usage
 
 Visual Studio Code can load custom Markdown preview styles through the `markdown.styles` setting. For example, place the desired stylesheet reference in the workspace `.vscode/settings.json` file:

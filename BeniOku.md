@@ -38,6 +38,70 @@ CSS'nin minify edilmiş, küçültülmüş sürümüdür. Daha küçük bir CSS 
 
 Kaynak dosya ile minify edilmiş dosya davranış olarak uyumlu olmalıdır. Minify edilmiş dosya doğrudan düzenlenmemelidir.
 
+## Biçimlendirilmiş Öğe Örnekleri
+
+Aşağıdaki örnekler, stil dosyasının desteklediği temel Markdown öğelerinin görsel düzenini gösterir.
+
+### Başlıklar
+
+# Birinci Başlık
+## İkinci Başlık
+### Üçüncü Başlık
+
+### Paragraf ve Vurgular
+
+Bu paragraf normal metni, **kalın vurguyu**, *italik vurguyu* ve [satır içi bağlantıyı](https://code.visualstudio.com) gösterir.
+
+### Sıralı ve Sırasız Listeler
+
+- Modern ve okunabilir liste aralığı
+- Açık görsel ayrım
+- Tutarlı iç içe liste davranışı
+
+1. Bir Markdown belgesi oluşturun veya açın.
+2. VS Code Markdown önizlemesini açın.
+3. `markdown.styles` ayarıyla stil dosyasını uygulayın.
+
+### Görev Listesi
+
+- [x] Açık Markdown arka planı kullanıldı
+- [x] Okunabilir metin rengi seçildi
+- [ ] Özel stil uzantısı eklenebilir
+
+### Alıntı
+
+> Sakin, ölçülü ve yeterli kontrasta sahip bir alıntı bloğu.
+
+### Kod
+
+Satır içi kod örneği: `markdown.styles`. Daha uzun örnekler için üçlü tırnak bloğu kullanılır:
+
+```json
+{
+  "markdown.styles": [
+    "https://cdn.jsdelivr.net/gh/erhanfirat/ayesoft-vscode-md-styling@main/github-markdown-light.min.css"
+  ]
+}
+```
+
+### Tablo
+
+| Öğe | Görünüm | Amaç |
+|---|---|---|
+| Başlıklar | Lacivert metin | Hiyerarşi oluşturmak |
+| Bağlantılar | Modern mavi | Etkileşimli metni belirtmek |
+| Kod | Yumuşak nötr yüzey | Teknik içeriği ayırmak |
+| Tablolar | Alternatif satırlar | Yatay taramayı kolaylaştırmak |
+
+### Markdown Uyarısı
+
+> [!NOTE]
+> Bu stil, VS Code koyu editör temasını kullanırken tüm Markdown önizleme yüzeyinin açık kalmasını sağlar.
+
+### Yatay Çizgi
+
+---
+
 ## Visual Studio Code'da Kullanım
 
 Visual Studio Code, özel Markdown önizleme stillerini `markdown.styles` ayarıyla yükleyebilir. Çalışma alanı `.vscode/settings.json` dosyasına aşağıdaki ayar eklenebilir:

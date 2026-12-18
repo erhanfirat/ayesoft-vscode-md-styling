@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
-    "minify": "csso github-markdown-light.css --output github-markdown-light.min.css"
+    "build": "node scripts/build.mjs && pnpm run minify",
+    "minify": "for theme in light soft dark; do csso github-markdown-$theme.css --output github-markdown-$theme.min.css || exit 1; done"
   },
   "devDependencies": {
     "csso-cli": "^4.0.2"

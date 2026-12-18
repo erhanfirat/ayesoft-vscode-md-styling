@@ -1,4 +1,8 @@
 #!/bin/sh
 
-pnpm run minify || exit 1
-git add github-markdown-light.min.css
+# Regenerate every theme stylesheet and its minified copy, then stage them.
+pnpm run build || exit 1
+git add \
+  github-markdown-light.css github-markdown-light.min.css \
+  github-markdown-soft.css github-markdown-soft.min.css \
+  github-markdown-dark.css github-markdown-dark.min.css

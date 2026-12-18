@@ -3,20 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VS Code Markdown Light Styling Preview</title>
-    <link rel="stylesheet" href="./github-markdown-light.css" />
+    <title>VS Code Markdown Styling Preview</title>
+    <link id="theme-stylesheet" rel="stylesheet" href="./github-markdown-light.css" />
+    <style>
+      .theme-switcher {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 10;
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        font: 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--md-surface);
+        border: 1px solid var(--md-border);
+        border-radius: 999px;
+        box-shadow: var(--md-shadow-md);
+      }
+      .theme-switcher button {
+        padding: 7px 12px;
+        color: var(--md-fg-muted);
+        font: inherit;
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .theme-switcher button[aria-pressed="true"] {
+        color: var(--md-fg-heading);
+        background: var(--md-canvas);
+        box-shadow: var(--md-shadow-sm);
+      }
+    </style>
   </head>
   <body>
+    <nav class="theme-switcher" aria-label="Theme">
+      <button type="button" data-theme="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme="soft" aria-pressed="false">Soft</button>
+      <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
+    </nav>
     <main class="markdown-body">
       <h1>Markdown Styling Preview</h1>
       <p>
-        This page demonstrates the light Markdown styling without requiring a
+        This page demonstrates the Markdown styling themes without requiring a
         commit or a VS Code <code>markdown.styles</code> setting.
       </p>
 
       <h2>Typography</h2>
       <h3>Heading Three</h3>
       <h4>Heading Four</h4>
+      <h5>Heading Five</h5>
+      <h6>Heading Six</h6>
       <p>
         Body text should remain neutral and highly readable. Use
         <strong>strong text</strong>, <em>emphasized text</em>,
@@ -58,7 +95,11 @@
       </blockquote>
 
       <h2>Code</h2>
-      <p>Inline code: <code>markdown.styles</code></p>
+      <p>
+        Inline code: <code>markdown.styles</code>. Keyboard shortcut:
+        <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>.
+      </p>
+      <p>GitHub-style highlighting (<code>pl-*</code> classes):</p>
       <pre><code><span class="pl-k">const</span> <span class="pl-smi">styles</span> = {
   <span class="pl-c1">"markdown.styles"</span>: [
     <span class="pl-s"><span class="pl-pds">"</span>./github-markdown-light.css<span class="pl-pds">"</span></span>
@@ -66,6 +107,15 @@
 };
 
 <span class="pl-c">/* The preview remains light and readable. */</span></code></pre>
+
+      <p>VS Code-style highlighting (highlight.js <code>hljs-*</code> classes):</p>
+      <pre><code class="hljs language-ts"><div><span class="hljs-comment">// Rendered with the same markup as the VS Code preview.</span>
+<span class="hljs-keyword">import</span> { readFile } <span class="hljs-keyword">from</span> <span class="hljs-string">"node:fs/promises"</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">loadTheme</span>(<span class="hljs-params">name: <span class="hljs-built_in">string</span></span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>&gt; {
+  <span class="hljs-keyword">const</span> path = <span class="hljs-string">`github-markdown-<span class="hljs-subst">${name}</span>.min.css`</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">readFile</span>(path, { <span class="hljs-attr">encoding</span>: <span class="hljs-string">"utf8"</span>, <span class="hljs-attr">retries</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">cache</span>: <span class="hljs-literal">true</span> });
+}</div></code></pre>
 
       <h2 id="tables">Table</h2>
       <table>
@@ -89,7 +139,7 @@
           </tr>
           <tr>
             <td>Code blocks</td>
-            <td>Present technical content</td>
+            <td>Present technical content with <code>inline code</code></td>
             <td>Styled</td>
           </tr>
         </tbody>
@@ -112,9 +162,28 @@
         <p class="markdown-alert-title">Tip</p>
         <p>This is a practical tip.</p>
       </div>
+      <div class="markdown-alert markdown-alert-caution">
+        <p class="markdown-alert-title">Caution</p>
+        <p>This is a caution alert.</p>
+      </div>
 
       <h2>Horizontal Rule</h2>
       <hr />
     </main>
+    <script>
+      const stylesheet = document.getElementById("theme-stylesheet");
+      const buttons = document.querySelectorAll(".theme-switcher button");
+      const applyTheme = (theme) => {
+        stylesheet.href = `./github-markdown-${theme}.css`;
+        buttons.forEach((button) =>
+          button.setAttribute("aria-pressed", String(button.dataset.theme === theme)),
+        );
+        localStorage.setItem("md-preview-theme", theme);
+      };
+      buttons.forEach((button) =>
+        button.addEventListener("click", () => applyTheme(button.dataset.theme)),
+      );
+      applyTheme(localStorage.getItem("md-preview-theme") || "light");
+    </script>
   </body>
 </html>

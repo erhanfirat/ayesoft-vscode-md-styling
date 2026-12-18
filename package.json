@@ -1,0 +1,11 @@
+{
+  "name": "ayesoft-vscode-md-styling",
+  "private": true,
+  "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
+    "minify": "csso github-markdown-light.css --output github-markdown-light.min.css"
+  },
+  "devDependencies": {
+    "csso-cli": "^4.0.2"
+  }
+}

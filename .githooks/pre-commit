@@ -1,0 +1,4 @@
+#!/bin/sh
+
+pnpm run minify || exit 1
+git add github-markdown-light.min.css

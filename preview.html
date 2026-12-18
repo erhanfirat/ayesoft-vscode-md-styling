@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VS Code Markdown Light Styling Preview</title>
+    <link rel="stylesheet" href="./github-markdown-light.css" />
+  </head>
+  <body>
+    <main class="markdown-body">
+      <h1>Markdown Styling Preview</h1>
+      <p>
+        This page demonstrates the light Markdown styling without requiring a
+        commit or a VS Code <code>markdown.styles</code> setting.
+      </p>
+
+      <h2>Typography</h2>
+      <h3>Heading Three</h3>
+      <h4>Heading Four</h4>
+      <p>
+        Body text should remain neutral and highly readable. Use
+        <strong>strong text</strong>, <em>emphasized text</em>,
+        <mark>highlighted text</mark>, and
+        <a href="#tables">an inline link</a>.
+      </p>
+
+      <h2>Lists</h2>
+      <ul>
+        <li>Unordered list item</li>
+        <li>
+          Nested list item
+          <ul>
+            <li>Nested item one</li>
+            <li>Nested item two</li>
+          </ul>
+        </li>
+      </ul>
+      <ol>
+        <li>Ordered list item</li>
+        <li>Another ordered list item</li>
+      </ol>
+
+      <h2>Task List</h2>
+      <ul class="contains-task-list">
+        <li class="task-list-item">
+          <input class="task-list-item-checkbox" type="checkbox" checked disabled />
+          Completed task
+        </li>
+        <li class="task-list-item">
+          <input class="task-list-item-checkbox" type="checkbox" disabled />
+          Open task
+        </li>
+      </ul>
+
+      <h2>Blockquote</h2>
+      <blockquote>
+        <p>A refined blockquote for quotations and supporting context.</p>
+      </blockquote>
+
+      <h2>Code</h2>
+      <p>Inline code: <code>markdown.styles</code></p>
+      <pre><code><span class="pl-k">const</span> <span class="pl-smi">styles</span> = {
+  <span class="pl-c1">"markdown.styles"</span>: [
+    <span class="pl-s"><span class="pl-pds">"</span>./github-markdown-light.css<span class="pl-pds">"</span></span>
+  ]
+};
+
+<span class="pl-c">/* The preview remains light and readable. */</span></code></pre>
+
+      <h2 id="tables">Table</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Purpose</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Headings</td>
+            <td>Define document structure</td>
+            <td>Styled</td>
+          </tr>
+          <tr>
+            <td>Tables</td>
+            <td>Present structured data</td>
+            <td>Styled</td>
+          </tr>
+          <tr>
+            <td>Code blocks</td>
+            <td>Present technical content</td>
+            <td>Styled</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Alerts</h2>
+      <div class="markdown-alert markdown-alert-note">
+        <p class="markdown-alert-title">Note</p>
+        <p>This is a neutral note alert.</p>
+      </div>
+      <div class="markdown-alert markdown-alert-important">
+        <p class="markdown-alert-title">Important</p>
+        <p>This is an important alert.</p>
+      </div>
+      <div class="markdown-alert markdown-alert-warning">
+        <p class="markdown-alert-title">Warning</p>
+        <p>This is a warning alert.</p>
+      </div>
+      <div class="markdown-alert markdown-alert-tip">
+        <p class="markdown-alert-title">Tip</p>
+        <p>This is a practical tip.</p>
+      </div>
+
+      <h2>Horizontal Rule</h2>
+      <hr />
+    </main>
+  </body>
+</html>
